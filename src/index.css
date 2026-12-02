@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper-bg: #EBE5D9;
+  --ink-black: #171513;
+  --ink-charcoal: #4A453E;
+}
+
+body {
+  background-color: var(--paper-bg);
+  color: var(--ink-black);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Tactile Newsprint Paper Grain Overlay using SVG fractalNoise */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.34;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Subtle warm aged paper vignette */
+.paper-vignette {
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(242, 237, 226, 0.35) 0%,
+    rgba(235, 229, 217, 0.15) 60%,
+    rgba(180, 168, 148, 0.22) 100%
+  );
+}
+
+/* Classic Newsprint Monochrome / Warm Sepia Halftone Feel */
+.newsprint-photo {
+  filter: grayscale(100%) contrast(1.16) brightness(0.97) sepia(14%);
+  transition: filter 0.45s ease, transform 0.6s ease;
+}
+
+.newsprint-photo:hover {
+  filter: grayscale(18%) contrast(1.06) brightness(1) sepia(4%);
+}
+
+/* Original Color Mode Override for Visual Archive */
+.gallery-color-mode .newsprint-photo {
+  filter: grayscale(0%) contrast(1.02) brightness(1) sepia(0%);
+}
+
+.gallery-color-mode .newsprint-photo:hover {
+  filter: grayscale(0%) contrast(1.06) brightness(1.02) sepia(0%);
+}
+
+/* Editorial Justified Copy with Clean Hyphenation */
+.justified-copy {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Classic Newspaper Drop Cap */
+.drop-cap::first-letter {
+  font-family: "Playfair Display", Georgia, serif;
+  float: left;
+  font-size: 3.1rem;
+  line-height: 0.82;
+  padding-top: 0.12rem;
+  padding-right: 0.5rem;
+  font-weight: 800;
+  color: #171513;
+}
+
+/* Double Rule Utility */
+.double-rule-y {
+  border-top: 2px solid #171513;
+  border-bottom: 1.5px solid #171513;
+}
+
+.double-rule-top {
+  border-top: 3px double #171513;
+}
+
+/* Smooth Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lock scroll when modal is active */
+body.modal-open {
+  overflow: hidden;
+}

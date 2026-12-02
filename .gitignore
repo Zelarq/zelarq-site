@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+
+# Environment variables (keep secrets out of git)
+.env
+.env.local
+.env.*.local
+
+# Logs & OS / editor junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Office temp / lock files & editable sources
+~$*
+*.tmp
+public/resume/*.docx
+
+# Unused / legacy files
+sayanth_nk_vintage_newspaper_portfolio.html
+public/images/gallery-10.jpg
+public/resume/Sayanth_NK_Resume.pdf
